@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+@theme {
+  --color-clinical-primary: #0F52BA;
+  --color-clinical-primary-hover: #0A3882;
+  --color-clinical-primary-light: #EFF6FF;
+
+  --color-clinical-secondary: #0D9488;
+  --color-clinical-secondary-hover: #0F766E;
+  --color-clinical-secondary-light: #F0FDFA;
+
+  --color-surface-app: #F8FAFC;
+  --color-surface-card: #FFFFFF;
+  --color-surface-subtle: #F1F5F9;
+  --color-surface-border: #E2E8F0;
+  --color-surface-night: #0B1120;
+  --color-surface-night-card: #1E293B;
+
+  --color-ink-primary: #0F172A;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #64748B;
+
+  --color-status-critical-text: #DC2626;
+  --color-status-critical-bg: #FEF2F2;
+  --color-status-critical-border: #FECACA;
+
+  --color-status-warning-text: #D97706;
+  --color-status-warning-bg: #FFFBEB;
+  --color-status-warning-border: #FDE68A;
+
+  --color-status-stable-text: #15803D;
+  --color-status-stable-bg: #F0FDF4;
+  --color-status-stable-border: #BBF7D0;
+
+  --color-status-info-text: #0284C7;
+  --color-status-info-bg: #F0F9FF;
+  --color-status-info-border: #BAE6FD;
+
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+
+  --text-page-title: 1.5rem;
+  --text-page-title--line-height: 2rem;
+  --text-patient-name: 1.25rem;
+  --text-patient-name--line-height: 1.75rem;
+  --text-section-title: 1rem;
+  --text-section-title--line-height: 1.5rem;
+  --text-clinical-body: 0.875rem;
+  --text-clinical-body--line-height: 1.25rem;
+  --text-clinical-label: 0.75rem;
+  --text-clinical-label--line-height: 1rem;
+
+  --shadow-sticky-header: 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-surface-app);
+    color: var(--color-ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.011em;
+  }
+
+  /* Unification de la typographie clinique */
+  *, button, input, select, textarea, table, th, td {
+    font-family: var(--font-sans);
+  }
+
+  /* Règle globale : Curseur pointeur sur absolument tous les éléments interactifs */
+  button,
+  a,
+  select,
+  [role="button"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="checkbox"],
+  input[type="radio"] {
+    cursor: pointer !important;
+  }
+}
+
+/* ============================================================
+   SCROLLBARS VISIBLES UNIQUEMENT AU SURVOL (HOVER ONLY)
+   Supprime complètement les barres grises dures Windows et les flèches
+   ============================================================ */
+
+/* Standard Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 0.2s ease-in-out;
+}
+
+*:hover {
+  scrollbar-color: rgba(100, 116, 139, 0.35) transparent;
+}
+
+/* WebKit (Chrome, Edge, Safari, Opera) */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: transparent !important;
+  border-radius: 9999px;
+  transition: background-color 0.2s ease-in-out;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent !important;
+}
+
+/* Au hover sur le conteneur scrollable, la scrollbar fine devient visible */
+*:hover::-webkit-scrollbar-thumb,
+html:hover::-webkit-scrollbar-thumb,
+body:hover::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35) !important;
+}
+
+*:hover::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 82, 186, 0.6) !important;
+}
+
+/* Pas de flèches de scrollbar Windows */
+::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Masquer l'indicateur de développement Next.js (pastille circulaire 'N') */
+nextjs-portal,
+[data-nextjs-toast],
+[data-nextjs-dialog-overlay],
+#nextjs-dev-overlay {
+  display: none !important;
+}

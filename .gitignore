@@ -1,0 +1,63 @@
+# Dependencies
+node_modules
+/.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# Next.js build and dev output
+.next
+.next/
+out/
+build/
+dist/
+build-diagnostics.json
+.turbo/
+
+# Binaries and local tools
+bin/
+*.exe
+*.dll
+
+# Testing and coverage
+/coverage
+*.lcov
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+logs/
+*.log
+
+# Local environment files
+.env*.local
+.env
+!.env.example
+
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# IDEs and text editors
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+
+# Bun cache and locks
+.bun/
+bun.lockb
+*.cache
+.eslintcache
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.pem
